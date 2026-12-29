@@ -47,6 +47,14 @@ Comparaison avec deux modèles de référence (`anomalib`), sur les images de te
 
 Tous les chiffres : [resultats_finaux.csv](results/metrics/resultats_finaux.csv)
 
+## Suivi des expériences
+
+Chaque version est enregistrée dans **MLflow** avec ses réglages, ses scores et ses fichiers :
+
+![Les 14 runs dans MLflow](results/figures/mlflow.png)
+
+<sub>Ici, seuil standard : 95 % des images saines de validation passent. Les scores au seuil selon le coût sont aussi enregistrés (colonnes `cout_`).</sub>
+
 ## Où ça échoue
 
 Sur `metal_nut`, l'autoencodeur confond les reflets avec des défauts et rate des rayures (contour vert = vrai défaut).
@@ -58,7 +66,7 @@ Sur `metal_nut`, l'autoencodeur confond les reflets avec des défauts et rate de
 - Les vis saines du test sont un peu plus sombres que les défectueuses, ce qui aide l'autoencodeur : à luminosité égale, son AUROC passe de 0,97 à 0,96.
 - Le test contient surtout des défauts. En usine ils sont rares, donc les fausses alertes pèseraient plus lourd.
 
-**Pistes** : éclairage constant pour limiter les reflets, plus de pièces saines, suivi des expériences avec MLflow.
+**Pistes** : éclairage constant pour limiter les reflets, plus de pièces saines.
 
 ## Lancer le projet
 
@@ -79,6 +87,13 @@ uvicorn api:app
 streamlit run app.py
 ```
 
+Pour voir les expériences dans MLflow :
+
+```bash
+python scripts/log_mlflow.py
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
 ## Contenu
 
 | Fichier | Rôle |
@@ -89,6 +104,7 @@ streamlit run app.py
 | [04_evaluation](notebooks/04_evaluation.ipynb) | Scores, seuil, comparaison, erreurs |
 | [api.py](api.py) | API FastAPI |
 | [app.py](app.py) | Démo Streamlit |
+| [log_mlflow.py](scripts/log_mlflow.py) | Enregistrement des résultats dans MLflow |
 | [make_readme_figures.py](scripts/make_readme_figures.py) | Figures de ce README |
 
 ---
