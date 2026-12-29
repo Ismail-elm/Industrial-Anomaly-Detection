@@ -1,0 +1,16 @@
+catégorie,modèle,AUROC image,AUROC pixel,Precision,Recall,F1
+bottle,Autoencodeur,0.971,0.721,0.952,0.952,0.952
+bottle,+ alignement,0.971,0.721,0.952,0.952,0.952
+bottle,+ réparation,0.983,0.744,0.953,0.968,0.961
+bottle,PaDiM,0.998,0.978,0.969,0.984,0.976
+bottle,PatchCore,1.0,0.985,0.969,1.0,0.984
+screw,Autoencodeur,0.731,0.964,1.0,0.134,0.237
+screw,+ alignement,0.962,0.962,1.0,0.387,0.558
+screw,+ réparation,0.971,0.965,1.0,0.588,0.741
+screw,PaDiM,0.741,0.973,0.917,0.277,0.426
+screw,PatchCore,0.961,0.988,0.962,0.857,0.907
+metal_nut,Autoencodeur,0.618,0.478,0.872,0.441,0.586
+metal_nut,+ alignement,0.82,0.479,0.943,0.71,0.81
+metal_nut,+ réparation,0.769,0.462,0.932,0.591,0.724
+metal_nut,PaDiM,0.956,0.942,0.946,0.935,0.941
+metal_nut,PatchCore,0.994,0.987,0.948,0.989,0.968

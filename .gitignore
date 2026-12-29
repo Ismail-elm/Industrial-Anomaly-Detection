@@ -1,0 +1,68 @@
+# =============================================================================
+# .gitignore — Détection d'anomalies industrielles
+# =============================================================================
+
+# --- Données (MVTec AD : licence non commerciale, ~5 Go) ---------------------
+# On ne versionne jamais le dataset : il se télécharge via un script.
+data/*
+!data/.gitkeep
+
+# --- Modèles entraînés & checkpoints (lourds) --------------------------------
+models/*
+!models/.gitkeep
+*.ckpt
+*.pt
+*.pth
+*.onnx
+lightning_logs/
+
+# --- Sorties anomalib ---------------------------------------------------------
+# anomalib écrit par défaut dans ./results/<Modèle>/<dataset>/... :
+# on ignore ces sorties brutes et on ne garde que nos résultats sélectionnés.
+results/*/
+!results/metrics/
+!results/heatmaps/
+!results/figures/
+results/**/weights/
+
+# --- Suivi d'expériences MLflow ----------------------------------------------
+mlruns/
+mlartifacts/
+mlflow.db
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Environnements virtuels -------------------------------------------------
+.venv/
+venv/
+env/
+.conda/
+
+# --- Notebooks ---------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Tests, qualité de code --------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Secrets & configuration locale ------------------------------------------
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- IDE & système -----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
