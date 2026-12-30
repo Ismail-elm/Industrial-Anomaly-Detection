@@ -1,4 +1,4 @@
-# 🔍 Détection d'anomalies industrielles
+# Détection d'anomalies industrielles
 
 Trouver un défaut sur une pièce **sans jamais en avoir montré un au modèle** : l'entraînement n'utilise que des pièces saines.
 
