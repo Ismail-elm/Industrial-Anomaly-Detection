@@ -1,12 +1,18 @@
+<div align="center">
+
 # Détection d'anomalies industrielles
+
+[![Essayer la démo en ligne](https://img.shields.io/badge/Essayer_la_démo_en_ligne-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://industrial-anomaly-detection-egqcjazuqfecymou6syech.streamlit.app/)
+
+**3 modèles, images d'exemple incluses, rien à installer**
+
+</div>
 
 Trouver un défaut sur une pièce **sans jamais en avoir montré un au modèle** : l'entraînement n'utilise que des pièces saines.
 
 ![Photo, autoencodeur et PatchCore](results/figures/exemples.png)
 
 ## Démo
-
-**[Essayer la démo en ligne](https://industrial-anomaly-detection-egqcjazuqfecymou6syech.streamlit.app/)**, avec les 3 modèles, sans rien installer.
 
 | Défaut détecté | Pièce conforme |
 |---|---|
@@ -78,7 +84,7 @@ Avec [Docker](https://www.docker.com/products/docker-desktop/) installé, depuis
 docker compose up --build
 ```
 
-Puis ouvrir http://localhost:8501 et déposer une photo de [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) (`bottle`, `screw` ou `metal_nut`).
+Puis ouvrir http://localhost:8501 et choisir un exemple, ou déposer une photo de [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) (`bottle`, `screw` ou `metal_nut`).
 
 | Modèle | Fichiers |
 |---|---|
@@ -129,6 +135,7 @@ pytest
 | [04_evaluation](notebooks/04_evaluation.ipynb) | Scores, seuil, comparaison, erreurs |
 | [api.py](api.py) | API FastAPI |
 | [app.py](app.py) | Démo Streamlit |
+| [examples/](examples) | Images d'exemple de la démo, une avec défaut et une sans par pièce |
 | [Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml) | API et démo dans Docker |
 | [streamlit_cloud/](streamlit_cloud) | Lancement de la démo en ligne, sur Streamlit Cloud |
 | [tests/](tests) | Tests automatisés de l'API et de la démo |

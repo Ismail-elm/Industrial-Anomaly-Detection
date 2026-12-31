@@ -23,7 +23,7 @@ def online(monkeypatch):
 @needs_models
 def test_analyse_sans_serveur_api(online):
     app = AppTest.from_file(str(LAUNCHER), default_timeout=60).run()
-    app.sidebar.radio[0].set_value("screw")
+    app.radio[0].set_value("screw")
     app.file_uploader[0].upload("006.png", (DATA_ROOT / SCREW).read_bytes(), "image/png")
     app.run()
     assert not app.exception

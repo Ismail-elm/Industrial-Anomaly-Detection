@@ -8,6 +8,7 @@ COPY requirements-docker.txt .
 RUN pip install --no-cache-dir -r requirements-docker.txt
 
 COPY api.py app.py ./
+COPY examples ./examples
 
 # Arrête la construction tout de suite s'il manque une bibliothèque
 RUN python -c "import api, streamlit"
