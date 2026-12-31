@@ -6,6 +6,8 @@ Trouver un défaut sur une pièce **sans jamais en avoir montré un au modèle**
 
 ## Démo
 
+**[Essayer la démo en ligne](https://industrial-anomaly-detection-egqcjazuqfecymou6syech.streamlit.app/)**, avec les 3 modèles, sans rien installer.
+
 | Défaut détecté | Pièce conforme |
 |---|---|
 | ![Défaut détecté](results/figures/demo_defaut.png) | ![Pièce conforme](results/figures/demo_conforme.png) |
