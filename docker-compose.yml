@@ -1,0 +1,26 @@
+# Lance l'API et la démo ensemble : docker compose up --build
+services:
+  api:
+    build: .
+    image: anomaly-detection
+    ports:
+      - "127.0.0.1:8000:8000"  # accessible depuis ce PC seulement
+    volumes:  # modèles lus sur le PC, sans pouvoir les modifier
+      - ./models/final:/app/models/final:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 90s  # le temps d'importer PyTorch
+
+  demo:
+    image: anomaly-detection
+    command: streamlit run app.py --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    environment:
+      API_URL: http://api:8000  # « api » est le nom du service ci-dessus
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy  # la démo attend que l'API réponde

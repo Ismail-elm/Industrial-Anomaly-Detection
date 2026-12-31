@@ -28,6 +28,7 @@ psutil>=5.9                 # mesure de la mémoire (RAM) à l'inférence
 # --- Démo Streamlit ----------------------------------------------------------
 streamlit>=1.35
 requests>=2.31              # appels de la démo vers l'API
+huggingface_hub>=1.0        # téléchargement des modèles pour la démo en ligne
 
 # --- API FastAPI -------------------------------------------------------------
 fastapi>=0.110

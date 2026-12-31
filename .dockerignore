@@ -1,0 +1,5 @@
+# Tout ignorer, sauf ce que le Dockerfile copie
+*
+!api.py
+!app.py
+!requirements-docker.txt

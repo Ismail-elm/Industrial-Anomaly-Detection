@@ -12,7 +12,7 @@ Trouver un défaut sur une pièce **sans jamais en avoir montré un au modèle**
 
 ```mermaid
 flowchart LR
-    A[📷 Photo] --> B[app.py<br/>Streamlit]
+    A[Photo] --> B[app.py<br/>Streamlit]
     B -->|POST /predict| C[api.py<br/>FastAPI]
     C --> D[Modèle PyTorch]
     D -->|verdict, score, heatmap| C
@@ -68,7 +68,22 @@ Sur `metal_nut`, l'autoencodeur confond les reflets avec des défauts et rate de
 
 **Pistes** : éclairage constant pour limiter les reflets, plus de pièces saines.
 
-## Lancer le projet
+## Lancer la démo
+
+Avec [Docker](https://www.docker.com/products/docker-desktop/) installé, depuis le dossier du projet :
+
+```bash
+docker compose up --build
+```
+
+Puis ouvrir http://localhost:8501 et déposer une photo de [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) (`bottle`, `screw` ou `metal_nut`).
+
+| Modèle | Fichiers |
+|---|---|
+| **Autoencodeur** | ✅ inclus, prêt à l'emploi |
+| **PaDiM, PatchCore** | trop lourds pour GitHub : à créer avec les notebooks, ci-dessous |
+
+## Tout refaire
 
 Python 3.10. Pour utiliser un GPU, installer d'abord PyTorch depuis [pytorch.org](https://pytorch.org/get-started/locally/).
 
@@ -77,7 +92,9 @@ pip install -r requirements.txt
 python scripts/download_data.py
 ```
 
-Exécuter ensuite les notebooks 02, 03 puis 04 pour créer les modèles, et lancer la démo dans deux terminaux :
+Exécuter ensuite les notebooks **02, 03 puis 04** : les modèles arrivent dans `models/final/`, où la démo les trouve.
+
+Pour lancer la démo sans Docker, dans deux terminaux :
 
 ```bash
 uvicorn api:app
@@ -94,6 +111,12 @@ python scripts/log_mlflow.py
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
+Pour lancer les tests (ceux qui demandent les modèles sont ignorés s'ils sont absents) :
+
+```bash
+pytest
+```
+
 ## Contenu
 
 | Fichier | Rôle |
@@ -104,9 +127,12 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db
 | [04_evaluation](notebooks/04_evaluation.ipynb) | Scores, seuil, comparaison, erreurs |
 | [api.py](api.py) | API FastAPI |
 | [app.py](app.py) | Démo Streamlit |
+| [Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml) | API et démo dans Docker |
+| [streamlit_cloud/](streamlit_cloud) | Lancement de la démo en ligne, sur Streamlit Cloud |
+| [tests/](tests) | Tests automatisés de l'API et de la démo |
 | [log_mlflow.py](scripts/log_mlflow.py) | Enregistrement des résultats dans MLflow |
 | [make_readme_figures.py](scripts/make_readme_figures.py) | Figures de ce README |
 
 ---
 
-<sub>Images : [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), licence CC BY-NC-SA 4.0, usage non commercial.</sub>
+<sub>Images et données d'entraînement : [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), licence CC BY-NC-SA 4.0, usage non commercial.</sub>

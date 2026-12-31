@@ -10,10 +10,15 @@ data/*
 # --- Modèles entraînés & checkpoints (lourds) --------------------------------
 models/*
 !models/.gitkeep
+!models/final/
+models/final/*
 *.ckpt
 *.pt
 *.pth
 *.onnx
+# Exceptions : l'autoencodeur (15 Mo) et le contour de l'écrou de référence
+!models/final/autoencodeur_*.pt
+!models/final/reference_metal_nut.npy
 lightning_logs/
 
 # --- Sorties anomalib ---------------------------------------------------------

@@ -1,0 +1,11 @@
+# Démo en ligne : Python 3.12, PyTorch version CPU
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+huggingface_hub==2.8.0
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+pillow==12.3.0
+fastapi==0.162.5
+python-multipart==0.0.32
+streamlit==1.65.0
+requests==2.34.2

@@ -1,6 +1,7 @@
 """Démo Streamlit : on dépose une photo, l'API donne le verdict, le score et la heatmap.
 
 Lancer l'API d'abord (uvicorn api:app), puis : streamlit run app.py
+En ligne (MODELS_REPO défini), pas de serveur API : la démo appelle directement ses fonctions.
 """
 import base64
 import os
@@ -10,7 +11,7 @@ import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 CATEGORIES = {"bottle": "Bouteille", "screw": "Vis", "metal_nut": "Écrou"}
-MODELS = ["PatchCore", "Autoencodeur", "PaDiM"]
+MODELS = ["Autoencodeur", "PatchCore", "PaDiM"]
 
 
 def ask_api(file, category, model):
@@ -31,6 +32,17 @@ def ask_api(file, category, model):
     return response.json()
 
 
+def analyze_here(file, category, model):
+    """En ligne : fait l'analyse sans passer par le serveur API."""
+    import api  # ici seulement : long à importer, et inutile quand le serveur API tourne
+
+    try:
+        return api.analyze(file, category, model)
+    except api.HTTPException as error:
+        st.error(error.detail)
+        st.stop()
+
+
 def show_result(result):
     """Verdict, score par rapport au seuil, puis photo et heatmap côte à côte."""
     if result["verdict"] == "défaut":
@@ -49,8 +61,10 @@ def show_result(result):
     right.image(base64.b64decode(result["heatmap"]), caption="Zones anormales", width="stretch")
 
 
-st.set_page_config(page_title="Détection d'anomalies", page_icon="🔍")
-st.title("🔍 Détection d'anomalies industrielles")
+analyze = analyze_here if os.getenv("MODELS_REPO") else ask_api
+
+st.set_page_config(page_title="Détection d'anomalies")
+st.title("Détection d'anomalies industrielles")
 
 with st.sidebar:
     category = st.radio("Pièce", list(CATEGORIES), format_func=CATEGORIES.get)
@@ -59,5 +73,5 @@ with st.sidebar:
 file = st.file_uploader("Photo de la pièce", type=["png", "jpg", "jpeg"])
 if file:
     with st.spinner("Analyse en cours..."):
-        result = ask_api(file, category, model)
+        result = analyze(file, category, model)
     show_result(result)
