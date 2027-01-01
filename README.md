@@ -2,7 +2,7 @@
 
 # Détection d'anomalies industrielles
 
-[![Essayer la démo en ligne](https://img.shields.io/badge/Essayer_la_démo_en_ligne-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://industrial-anomaly-detection-egqcjazuqfecymou6syech.streamlit.app/)
+[![Essayer la démo en ligne](https://img.shields.io/badge/Essayer_la_démo_en_ligne-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ismail-elm-anomaly-detection.streamlit.app/)
 
 **3 modèles, images d'exemple incluses, rien à installer**
 
